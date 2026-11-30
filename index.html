@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Журнал: C# / .NET за 60 дней</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #57606a;
+    --line: #e4e2dc;
+    --accent: #9a4508;
+    --accent-soft: #fbefe4;
+    --done: #1a7f37;
+    --code-bg: #f3f1ec;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { margin-bottom: 24px; }
+  h1 { font-size: 32px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 24px; line-height: 1.3; margin: 0 0 16px; }
+  h3 { font-size: 20px; line-height: 1.4; margin: 24px 0 8px; }
+  p, ul, ol { margin: 0 0 16px; }
+  li { margin-bottom: 4px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 14px; }
+  code { background: var(--code-bg); padding: 2px 4px; border-radius: 4px; }
+
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+    color: var(--text); text-decoration: none; font-size: 14px;
+    transition: border-color .2s ease, background-color .2s ease;
+  }
+  nav a:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px 16px; margin-bottom: 24px; scroll-margin-top: 16px;
+  }
+  @media (min-width: 600px) { section { padding: 32px; } }
+
+  .status { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 16px; }
+  .status b { font-size: 20px; }
+  .bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+  .bar span { display: block; height: 100%; background: var(--accent); }
+
+  .task { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 24px; }
+  .task h3 { margin-top: 0; }
+  .commit { font-size: 14px; color: var(--muted); }
+  .tag {
+    display: inline-block; font-size: 14px; padding: 0 8px; border-radius: 4px;
+    background: var(--accent-soft); color: var(--accent); margin-left: 4px;
+  }
+
+  .scroll { overflow-x: auto; margin-bottom: 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+
+  .weeks { list-style: none; padding: 0; }
+  .weeks li {
+    border-left: 4px solid var(--line); padding: 4px 0 4px 12px; margin-bottom: 16px;
+  }
+  .weeks li.now { border-color: var(--accent); }
+  .weeks li.extra { border-left-style: dashed; }
+  .weeks .w { font-weight: 600; }
+  .weeks .p { font-size: 14px; color: var(--muted); }
+
+  .check { list-style: none; padding: 0; }
+  .check li { padding-left: 32px; position: relative; }
+  .check li::before {
+    content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px;
+    border: 2px solid var(--line); border-radius: 4px;
+  }
+  .check li.ok::before { border-color: var(--done); background: var(--done); }
+  .check li.ok::after {
+    content: ""; position: absolute; left: 7px; top: 7px; width: 6px; height: 11px;
+    border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  footer { font-size: 14px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>C# / .NET за 60 дней</h1>
+  <p class="muted">Журнал курса: путь до Junior .NET Backend Developer. Обновляется в конце каждого учебного дня.</p>
+</header>
+
+<nav aria-label="Разделы">
+  <a href="#today">Сегодня</a>
+  <a href="#debts">Долги</a>
+  <a href="#plan">План</a>
+  <a href="#topics">Темы</a>
+  <a href="#english">Английский</a>
+  <a href="#rules">Правила</a>
+</nav>
+
+<section id="today">
+  <h2>Сегодня: день 3 из 60</h2>
+  <div class="status">
+    <span>Неделя <b>1</b> из 8 (+4)</span>
+    <span>Пройдено дней: <b>2</b></span>
+  </div>
+  <div class="bar" role="img" aria-label="Прогресс: 2 из 60 дней"><span style="width:3.3%"></span></div>
+  <p class="small muted">Все задания за один день делать не обязательно: остаток переносится на следующий день.</p>
+
+  <div class="task">
+    <h3>Шаг 0. Git и GitHub <span class="tag">≈20 мин, один раз</span></h3>
+    <p>Git хранит «сохранения» кода, как сейвы в игре. GitHub — сайт, где они лежат, и их увидит работодатель.</p>
+    <ol>
+      <li>Зарегистрируйся на github.com. Логин выбирай солидный.</li>
+      <li>Открой в Visual Studio проект <code>CSharpTraining</code>.</li>
+      <li>В меню выбери <b>Git → Создать репозиторий Git…</b></li>
+      <li>Выбери <b>GitHub</b>, нажми «Войти» и авторизуйся в браузере.</li>
+      <li>Имя: <code>CSharpTraining</code>, шаблон .gitignore: <b>Default (VisualStudio)</b>.</li>
+      <li>Нажми <b>Создать и отправить</b> и проверь на GitHub, что код появился.</li>
+    </ol>
+    <p><b>Сохранять работу потом:</b> открой <b>Git → Изменения Git</b>, напиши сообщение и нажми <b>Зафиксировать все и отправить</b>.</p>
+  </div>
+
+  <div class="task">
+    <h3>Разминка. C# и .NET <span class="tag">ответить в чате</span></h3>
+    <p>Вспомни Unity:</p>
+    <ul>
+      <li>скрипт <code>PlayerMovement.cs</code> написан на языке <b>C#</b>;</li>
+      <li><code>Transform</code> и <code>Vector3</code> — <b>готовые классы</b>, которые ты не писал;</li>
+      <li>сам движок <b>запускает</b> скрипт, когда ты жмёшь Play.</li>
+    </ul>
+    <p>В обычной программе всё устроено так же. Только вместо Unity работает <b>.NET</b>: он собирает и запускает программу, а готовые классы — это <code>Console</code>, <code>List</code> и <code>File</code>.</p>
+    <p><b>C#</b> — то, что ты пишешь. <b>.NET</b> — то, что делает написанное живым.</p>
+    <p>Ответь своими словами:</p>
+    <ol>
+      <li>Ты отправил другу готовый <code>CSharpTraining.exe</code>, а он пишет: «Не запускается, просит установить .NET Runtime». Почему?</li>
+      <li>Нужен ли другу язык C#, чтобы запустить твою программу?</li>
+    </ol>
+  </div>
+
+  <div class="task">
+    <h3>1. Метод <code>CalculateDamage</code></h3>
+    <p>Метод принимает входящий урон и броню и <b>возвращает</b> полученный урон. Результат не может быть меньше нуля.</p>
+    <div class="scroll"><table>
+      <tr><th>Урон</th><th>Броня</th><th>Ожидаемо</th></tr>
+      <tr><td>35</td><td>10</td><td>25</td></tr>
+      <tr><td>5</td><td>10</td><td>0</td></tr>
+      <tr><td>50</td><td>10</td><td>40</td></tr>
+    </table></div>
+    <p>Вопрос: чем <b>параметр</b> отличается от <b>аргумента</b>?</p>
+    <p class="commit">Коммит: <code>Day 3: CalculateDamage</code></p>
+  </div>
+
+  <div class="task">
+    <h3>2. <code>Player</code> по памяти</h3>
+    <p>Вчерашний код не открывай, Google можно только для синтаксиса. Напиши класс <code>Player</code>:</p>
+    <ul>
+      <li>свойства <code>Name</code>, <code>Health</code>, <code>Damage</code>;</li>
+      <li>конструктор с тремя параметрами;</li>
+      <li>методы <code>Attack()</code> и <code>ShowStats()</code>.</li>
+    </ul>
+    <p>Создай персонажей Fox (здоровье 100, урон 25) и Wolf (здоровье 150, урон 40) и вызови у обоих методы.</p>
+    <p class="commit">Коммит: <code>Day 3: Player from memory</code></p>
+  </div>
+
+  <div class="task">
+    <h3>3. Fox атакует Wolf</h3>
+    <ol>
+      <li>Измени метод на <code>Attack(Player target)</code>.</li>
+      <li>Атака уменьшает здоровье <b>цели</b>, ниже нуля оно не уходит.</li>
+      <li>Выведи: <code>Fox атакует Wolf и наносит 25 урона. У Wolf осталось 125</code></li>
+    </ol>
+    <p><b>Бонус:</b> с помощью <code>while</code> персонажи бьют друг друга по очереди, пока один не погибнет. Выведи победителя.</p>
+    <p>Вопрос: почему в <code>Attack</code> пишем <code>Damage</code> без точки, а <code>target.Health</code> — через <code>target.</code>?</p>
+    <p class="commit">Коммит: <code>Day 3: Attack target</code></p>
+  </div>
+
+  <div class="task">
+    <h3>4. <code>List&lt;T&gt;</code> и максимум</h3>
+    <ol>
+      <li>Создай <code>List&lt;int&gt;</code> с уроном: 25, 40, 15, 60, 30.</li>
+      <li>Добавь 50 (<code>Add</code>), удали 15 (<code>Remove</code>), выведи <code>Count</code>.</li>
+      <li>Напиши метод <code>GetMax(List&lt;int&gt; numbers)</code>, который <b>возвращает</b> наибольшее число. <code>.Max()</code> нельзя.</li>
+    </ol>
+    <div class="scroll"><table>
+      <tr><th>Список</th><th>Ожидаемо</th></tr>
+      <tr><td>25, 40, 60, 30, 50</td><td>60</td></tr>
+      <tr><td>7</td><td>7</td></tr>
+      <tr><td>-5, -2, -9</td><td>-2</td></tr>
+    </table></div>
+    <p>Третий список — ловушка, подумай почему. Вопрос: что делать методу, если список пустой?</p>
+    <p class="commit">Коммит: <code>Day 3: List and GetMax</code></p>
+  </div>
+
+  <div class="task">
+    <h3>5. Отладчик</h3>
+    <p>Отладчик останавливает программу на нужной строке и показывает значения всех переменных.</p>
+    <div class="scroll"><table>
+      <tr><th>Клавиша</th><th>Что делает</th></tr>
+      <tr><td><b>F9</b></td><td>поставить или снять точку останова</td></tr>
+      <tr><td><b>F5</b></td><td>запуск с отладкой (Ctrl+F5 точки останова игнорирует)</td></tr>
+      <tr><td><b>F10</b></td><td>выполнить одну строку</td></tr>
+      <tr><td><b>F11</b></td><td>зайти внутрь метода</td></tr>
+      <tr><td><b>Shift+F5</b></td><td>остановить отладку</td></tr>
+    </table></div>
+    <p>Значения переменных смотри в окне <b>«Локальные»</b> или наведи мышку на переменную.</p>
+    <ol>
+      <li>Возьми код поиска максимума из диагностики, с лишним <code>i++</code> внутри <code>if</code>.</li>
+      <li>Подставь массив <code>{ 100, 200, 300, 150, 50 }</code>.</li>
+      <li>Поставь точку останова на <code>if</code> и запусти по <b>F5</b>.</li>
+      <li>Жми <b>F10</b> и следи за <code>i</code> и <code>biggestPrice</code>.</li>
+    </ol>
+    <p>Ответь: какой результат вышел и почему? На каком <code>i</code> программа перепрыгнула нужный элемент?</p>
+  </div>
+
+  <p class="small muted" style="margin-top:24px">Что прислать в чат: код каждого задания текстом, ответы на вопросы и ссылку на репозиторий.</p>
+</section>
+
+<section id="debts">
+  <h2>Долги «по памяти»</h2>
+  <p class="muted">Решения, которые я показал готовыми. Каждое нужно написать самостоятельно, только тогда тема засчитана.</p>
+  <ul class="check">
+    <li>Класс <code>Player</code>: конструктор, свойства, методы (показан на день 2) → задание 2 дня 3</li>
+  </ul>
+</section>
+
+<section id="plan">
+  <h2>План</h2>
+  <ul class="weeks">
+    <li class="now"><span class="w">Неделя 1 · сейчас</span><br>Методы с параметрами, <code>foreach</code>, <code>List</code>, <code>Dictionary</code>, строки, исключения и <code>TryParse</code>, отладчик, Git<br><span class="p">Практика: консольный менеджер задач</span></li>
+    <li><span class="w">Неделя 2</span><br>ООП: классы, инкапсуляция, наследование, интерфейсы, nullable. LINQ: 2–3 отдельных дня<br><span class="p">Практика: консольная битва FoxArena</span></li>
+    <li><span class="w">Неделя 3</span><br>SQL и PostgreSQL: таблицы, ключи, JOIN, GROUP BY, индексы<br><span class="p">Практика: база игроков и матчей</span></li>
+    <li><span class="w">Неделя 4</span><br>ASP.NET Core Web API: HTTP, REST, JSON, контроллеры, DTO, Swagger<br><span class="p">Практика: первая версия FoxArena API</span></li>
+    <li><span class="w">Неделя 5</span><br>async/await (отдельные дни), EF Core, миграции, Dependency Injection<br><span class="p">Практика: API сохраняет данные в PostgreSQL</span></li>
+    <li><span class="w">Неделя 6</span><br>Регистрация, JWT, валидация, логирование. Первые отклики<br><span class="p">Практика: защищённые методы API</span></li>
+    <li><span class="w">Неделя 7</span><br>Тесты (xUnit), Docker, README<br><span class="p">Практика: проект готов для портфолио</span></li>
+    <li><span class="w">Неделя 8</span><br>Повторение, резюме, пробные собеседования<br><span class="p">Практика: массовые отклики</span></li>
+    <li class="extra"><span class="w">Неделя 9 · джун+</span><br>Redis, кэширование<br><span class="p">Практика: кэш таблицы лидеров</span></li>
+    <li class="extra"><span class="w">Неделя 10 · джун+</span><br>RabbitMQ, фоновые задачи<br><span class="p">Практика: пересчёт рейтинга через очередь</span></li>
+    <li class="extra"><span class="w">Неделя 11 · джун+</span><br>GitHub Actions (CI/CD), деплой<br><span class="p">Практика: тесты на каждый коммит, API в интернете</span></li>
+    <li class="extra"><span class="w">Неделя 12 · джун+</span><br>Основы Clean Architecture, производительность EF и SQL<br><span class="p">Практика: рефакторинг, углублённые вопросы с собеседований</span></li>
+  </ul>
+  <h3>Контрольные точки</h3>
+  <ul class="check">
+    <li>День 14: итоги недель 1–2</li>
+    <li>День 30: итоги половины курса</li>
+    <li>День 45: готовность к откликам</li>
+  </ul>
+</section>
+
+<section id="topics">
+  <h2>Темы</h2>
+  <p class="muted">Галочка ставится, когда тема пройдена и закрыта 3–5 вопросами с собеседований.</p>
+  <ul class="check">
+    <li>C# и .NET: в чём разница <span class="tag">разбираем заново</span></li>
+    <li>Переменные и условия <span class="tag">вопросы не пройдены</span></li>
+    <li>Циклы <code>while</code> / <code>for</code>, область видимости <span class="tag">вопросы не пройдены</span></li>
+    <li>Методы и <code>return</code> <span class="tag">вопросы не пройдены</span></li>
+    <li>Массивы <span class="tag">вопросы не пройдены</span></li>
+    <li>Классы, объекты, свойства, конструктор, <code>this</code> <span class="tag">долг по памяти</span></li>
+  </ul>
+</section>
+
+<section id="english">
+  <h2>Английский</h2>
+  <p class="muted">10 минут в начале каждого дня: 5 слов из кода и мини-проверка.</p>
+  <div class="scroll"><table>
+    <tr><th>Слово</th><th>Перевод</th><th>Пример</th></tr>
+    <tr><td>incoming</td><td>входящий</td><td><code>incomingDamage</code></td></tr>
+    <tr><td>remaining</td><td>оставшийся</td><td><code>remainingHealth</code></td></tr>
+    <tr><td>count</td><td>количество</td><td><code>hitCount</code></td></tr>
+    <tr><td>attack</td><td>атаковать</td><td><code>Attack()</code></td></tr>
+    <tr><td>target</td><td>цель</td><td><code>Attack(Player target)</code></td></tr>
+  </table></div>
+</section>
+
+<section id="rules">
+  <h2>Правила курса</h2>
+  <ul>
+    <li>Каждое решённое задание заканчивается коммитом на GitHub.</li>
+    <li>Показанное готовым решение на следующий день пишется по памяти.</li>
+    <li>После каждой темы 3–5 вопросов с собеседований.</li>
+    <li>10 минут английского в день, только слова для кода.</li>
+    <li>Один лёгкий день в неделю: повторение без новых тем.</li>
+    <li>Контрольные точки на днях 14, 30 и 45. Сроки можно сдвигать.</li>
+    <li>Начинай каждый день в чате фразой «привет, день N».</li>
+  </ul>
+</section>
+
+<footer>Последнее обновление: 30 ноября 2026, перед днём 3</footer>
+</main>
+</body>
+</html>
