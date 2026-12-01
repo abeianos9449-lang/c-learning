@@ -111,72 +111,35 @@
 </nav>
 
 <section id="today">
-  <h2>Сегодня: день 3 из 60</h2>
+  <h2>Сегодня: день 4 из 60</h2>
   <div class="status">
     <span>Неделя <b>1</b> из 8 (+4)</span>
-    <span>Пройдено дней: <b>2</b></span>
+    <span>Пройдено дней: <b>3</b></span>
   </div>
-  <div class="bar" role="img" aria-label="Прогресс: 2 из 60 дней"><span style="width:3.3%"></span></div>
+  <div class="bar" role="img" aria-label="Прогресс: 3 из 60 дней"><span style="width:5%"></span></div>
   <p class="small muted">Все задания за один день делать не обязательно: остаток переносится на следующий день.</p>
 
   <div class="task">
-    <h3>Шаг 0. Git и GitHub <span class="tag">≈20 мин, один раз</span></h3>
-    <p>Git хранит «сохранения» кода, как сейвы в игре. GitHub — сайт, где они лежат, и их увидит работодатель.</p>
-    <ol>
-      <li>Зарегистрируйся на github.com. Логин выбирай солидный.</li>
-      <li>Открой в Visual Studio проект <code>CSharpTraining</code>.</li>
-      <li>В меню выбери <b>Git → Создать репозиторий Git…</b></li>
-      <li>Выбери <b>GitHub</b>, нажми «Войти» и авторизуйся в браузере.</li>
-      <li>Имя: <code>CSharpTraining</code>, шаблон .gitignore: <b>Default (VisualStudio)</b>.</li>
-      <li>Нажми <b>Создать и отправить</b> и проверь на GitHub, что код появился.</li>
-    </ol>
-    <p><b>Сохранять работу потом:</b> открой <b>Git → Изменения Git</b>, напиши сообщение и нажми <b>Зафиксировать все и отправить</b>.</p>
+    <h3>Итоги дня 3</h3>
+    <ul class="check">
+      <li class="ok">Git и GitHub: репозиторий <code>CSharpTraining</code> создан, разобран конфликт слияния, коммиты отправлены</li>
+      <li class="ok">C# и .NET: компилятор → IL → runtime</li>
+      <li class="ok">Метод <code>CalculateDamage</code> с параметрами, вызван три раза</li>
+      <li class="ok"><code>Player</code> написан по памяти, долг закрыт</li>
+    </ul>
+    <p><b>Над чем поработать:</b> переменная внутри метода не видна снаружи. Результат забираем через <code>return</code>: <code>int x = Method();</code>. Локальные переменные — с маленькой буквы (<code>fox</code>, а не <code>Fox</code>).</p>
   </div>
 
   <div class="task">
-    <h3>Разминка. C# и .NET <span class="tag">ответить в чате</span></h3>
-    <p>Вспомни Unity:</p>
-    <ul>
-      <li>скрипт <code>PlayerMovement.cs</code> написан на языке <b>C#</b>;</li>
-      <li><code>Transform</code> и <code>Vector3</code> — <b>готовые классы</b>, которые ты не писал;</li>
-      <li>сам движок <b>запускает</b> скрипт, когда ты жмёшь Play.</li>
-    </ul>
-    <p>В обычной программе всё устроено так же. Только вместо Unity работает <b>.NET</b>: он собирает и запускает программу, а готовые классы — это <code>Console</code>, <code>List</code> и <code>File</code>.</p>
-    <p><b>C#</b> — то, что ты пишешь. <b>.NET</b> — то, что делает написанное живым.</p>
-    <p>Ответь своими словами:</p>
+    <h3>Начало дня <span class="tag">в чате, ≈15 мин</span></h3>
     <ol>
-      <li>Ты отправил другу готовый <code>CSharpTraining.exe</code>, а он пишет: «Не запускается, просит установить .NET Runtime». Почему?</li>
-      <li>Нужен ли другу язык C#, чтобы запустить твою программу?</li>
+      <li><b>Английский:</b> 5 слов, проверка в чате.</li>
+      <li><b>Вопросы с собеседований</b> по теме «Методы, параметры, return», 3–5 штук по одному.</li>
     </ol>
   </div>
 
   <div class="task">
-    <h3>1. Метод <code>CalculateDamage</code></h3>
-    <p>Метод принимает входящий урон и броню и <b>возвращает</b> полученный урон. Результат не может быть меньше нуля.</p>
-    <div class="scroll"><table>
-      <tr><th>Урон</th><th>Броня</th><th>Ожидаемо</th></tr>
-      <tr><td>35</td><td>10</td><td>25</td></tr>
-      <tr><td>5</td><td>10</td><td>0</td></tr>
-      <tr><td>50</td><td>10</td><td>40</td></tr>
-    </table></div>
-    <p>Вопрос: чем <b>параметр</b> отличается от <b>аргумента</b>?</p>
-    <p class="commit">Коммит: <code>Day 3: CalculateDamage</code></p>
-  </div>
-
-  <div class="task">
-    <h3>2. <code>Player</code> по памяти</h3>
-    <p>Вчерашний код не открывай, Google можно только для синтаксиса. Напиши класс <code>Player</code>:</p>
-    <ul>
-      <li>свойства <code>Name</code>, <code>Health</code>, <code>Damage</code>;</li>
-      <li>конструктор с тремя параметрами;</li>
-      <li>методы <code>Attack()</code> и <code>ShowStats()</code>.</li>
-    </ul>
-    <p>Создай персонажей Fox (здоровье 100, урон 25) и Wolf (здоровье 150, урон 40) и вызови у обоих методы.</p>
-    <p class="commit">Коммит: <code>Day 3: Player from memory</code></p>
-  </div>
-
-  <div class="task">
-    <h3>3. Fox атакует Wolf</h3>
+    <h3>1. Fox атакует Wolf</h3>
     <ol>
       <li>Измени метод на <code>Attack(Player target)</code>.</li>
       <li>Атака уменьшает здоровье <b>цели</b>, ниже нуля оно не уходит.</li>
@@ -184,11 +147,11 @@
     </ol>
     <p><b>Бонус:</b> с помощью <code>while</code> персонажи бьют друг друга по очереди, пока один не погибнет. Выведи победителя.</p>
     <p>Вопрос: почему в <code>Attack</code> пишем <code>Damage</code> без точки, а <code>target.Health</code> — через <code>target.</code>?</p>
-    <p class="commit">Коммит: <code>Day 3: Attack target</code></p>
+    <p class="commit">Коммит: <code>Day 4: Attack target</code></p>
   </div>
 
   <div class="task">
-    <h3>4. <code>List&lt;T&gt;</code> и максимум</h3>
+    <h3>2. <code>List&lt;T&gt;</code> и максимум</h3>
     <ol>
       <li>Создай <code>List&lt;int&gt;</code> с уроном: 25, 40, 15, 60, 30.</li>
       <li>Добавь 50 (<code>Add</code>), удали 15 (<code>Remove</code>), выведи <code>Count</code>.</li>
@@ -201,11 +164,11 @@
       <tr><td>-5, -2, -9</td><td>-2</td></tr>
     </table></div>
     <p>Третий список — ловушка, подумай почему. Вопрос: что делать методу, если список пустой?</p>
-    <p class="commit">Коммит: <code>Day 3: List and GetMax</code></p>
+    <p class="commit">Коммит: <code>Day 4: List and GetMax</code></p>
   </div>
 
   <div class="task">
-    <h3>5. Отладчик</h3>
+    <h3>3. Отладчик</h3>
     <p>Отладчик останавливает программу на нужной строке и показывает значения всех переменных.</p>
     <div class="scroll"><table>
       <tr><th>Клавиша</th><th>Что делает</th></tr>
@@ -232,7 +195,7 @@
   <h2>Долги «по памяти»</h2>
   <p class="muted">Решения, которые я показал готовыми. Каждое нужно написать самостоятельно, только тогда тема засчитана.</p>
   <ul class="check">
-    <li>Класс <code>Player</code>: конструктор, свойства, методы (показан на день 2) → задание 2 дня 3</li>
+    <li class="ok">Класс <code>Player</code>: конструктор, свойства, методы — написан по памяти на день 3</li>
   </ul>
 </section>
 
@@ -267,9 +230,10 @@
     <li class="ok">C# и .NET: компилятор → IL → runtime</li>
     <li>Переменные и условия <span class="tag">вопросы не пройдены</span></li>
     <li>Циклы <code>while</code> / <code>for</code>, область видимости <span class="tag">вопросы не пройдены</span></li>
-    <li>Методы и <code>return</code> <span class="tag">вопросы не пройдены</span></li>
+    <li>Методы, параметры и <code>return</code> <span class="tag">вопросы — день 4</span></li>
     <li>Массивы <span class="tag">вопросы не пройдены</span></li>
-    <li>Классы, объекты, свойства, конструктор, <code>this</code> <span class="tag">долг по памяти</span></li>
+    <li>Классы, объекты, свойства, конструктор, <code>this</code> <span class="tag">продолжаем на неделе 2</span></li>
+    <li class="ok">Git: коммит, отправка, конфликт слияния</li>
   </ul>
 </section>
 
@@ -277,6 +241,7 @@
   <h2>Английский</h2>
   <p class="muted">10 минут в начале каждого дня: 5 слов из кода и мини-проверка.</p>
   <p><b>Повторить:</b> <code>remaining</code> (не left), <code>count</code> (не quantity).</p>
+  <p><b>Новые слова дня 3:</b> <code>received</code> (полученный), <code>parameter</code>, <code>argument</code>.</p>
   <div class="scroll"><table>
     <tr><th>Слово</th><th>Перевод</th><th>Пример</th></tr>
     <tr><td>incoming</td><td>входящий</td><td><code>incomingDamage</code></td></tr>
@@ -300,7 +265,7 @@
   </ul>
 </section>
 
-<footer>Последнее обновление: 30 ноября 2026, перед днём 3</footer>
+<footer>Последнее обновление: 1 декабря 2026, после дня 3</footer>
 </main>
 </body>
 </html>
