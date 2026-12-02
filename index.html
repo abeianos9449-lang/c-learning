@@ -111,90 +111,90 @@
 </nav>
 
 <section id="today">
-  <h2>Сегодня: день 4 из 60</h2>
+  <h2>Сегодня: день 5 из 60</h2>
   <div class="status">
     <span>Неделя <b>1</b> из 8 (+4)</span>
-    <span>Пройдено дней: <b>3</b></span>
+    <span>Пройдено дней: <b>4</b></span>
   </div>
-  <div class="bar" role="img" aria-label="Прогресс: 3 из 60 дней"><span style="width:5%"></span></div>
+  <div class="bar" role="img" aria-label="Прогресс: 4 из 60 дней"><span style="width:6.7%"></span></div>
   <p class="small muted">Все задания за один день делать не обязательно: остаток переносится на следующий день.</p>
 
   <div class="task">
-    <h3>Итоги дня 3</h3>
+    <h3>Итоги дня 4</h3>
     <ul class="check">
-      <li class="ok">Git и GitHub: репозиторий <code>CSharpTraining</code> создан, разобран конфликт слияния, коммиты отправлены</li>
-      <li class="ok">C# и .NET: компилятор → IL → runtime</li>
-      <li class="ok">Метод <code>CalculateDamage</code> с параметрами, вызван три раза</li>
-      <li class="ok"><code>Player</code> написан по памяти, долг закрыт</li>
+      <li class="ok">Английский: 3 из 5 (повторить <code>received</code>, <code>parameter</code>)</li>
+      <li class="ok">Вопросы с собеседований по методам: 4 из 4, тема закрыта</li>
+      <li class="ok"><code>Attack(Player target)</code> и бой <code>MortalCombat</code> с <code>while</code>, <code>&amp;&amp;</code> и <code>break</code></li>
+      <li class="ok"><code>List&lt;int&gt;</code>, <code>Add</code>, <code>Remove</code>, <code>Count</code> и метод <code>GetMax</code> (решение показано → долг)</li>
+      <li class="ok">Отладчик: точка останова, F5, F10, окно «Локальные»; найден баг с лишним <code>i++</code></li>
     </ul>
-    <p><b>Над чем поработать:</b> переменная внутри метода не видна снаружи. Результат забираем через <code>return</code>: <code>int x = Method();</code>. Локальные переменные — с маленькой буквы (<code>fox</code>, а не <code>Fox</code>).</p>
+    <p><b>Над чем поработать:</b></p>
+    <ul>
+      <li>Повторилась ошибка дня 1: проверка <code>&lt; 0</code> там, где здоровье уже не бывает ниже нуля. Смерть проверяем через <code>&lt;= 0</code>.</li>
+      <li>Снова область видимости: переменная внутри <code>if</code> не видна после него. Рекорд или счётчик объявляем <b>до</b> цикла.</li>
+      <li>«Вернуть» ≠ «вывести»: <code>return</code> отдаёт значение коду, <code>WriteLine</code> показывает человеку.</li>
+    </ul>
   </div>
 
   <div class="task">
     <h3>Начало дня <span class="tag">в чате, ≈15 мин</span></h3>
     <ol>
       <li><b>Английский:</b> 5 слов, проверка в чате.</li>
-      <li><b>Вопросы с собеседований</b> по теме «Методы, параметры, return», 3–5 штук по одному.</li>
+      <li><b>По памяти:</b> метод <code>GetMax(List&lt;int&gt; numbers)</code> без подсказок. Проверка на <code>-5, -2, -9</code> → <code>-2</code>.</li>
     </ol>
   </div>
 
   <div class="task">
-    <h3>1. Fox атакует Wolf</h3>
+    <h3>1. <code>foreach</code></h3>
+    <p><code>foreach</code> перебирает все элементы коллекции без счётчика <code>i</code>. Синтаксис найди сам.</p>
     <ol>
-      <li>Измени метод на <code>Attack(Player target)</code>.</li>
-      <li>Атака уменьшает здоровье <b>цели</b>, ниже нуля оно не уходит.</li>
-      <li>Выведи: <code>Fox атакует Wolf и наносит 25 урона. У Wolf осталось 125</code></li>
+      <li>Посчитай сумму списка <code>25, 40, 60, 30, 50</code> через <code>foreach</code>.</li>
+      <li>Перепиши <code>GetMax</code> через <code>foreach</code>.</li>
     </ol>
-    <p><b>Бонус:</b> с помощью <code>while</code> персонажи бьют друг друга по очереди, пока один не погибнет. Выведи победителя.</p>
-    <p>Вопрос: почему в <code>Attack</code> пишем <code>Damage</code> без точки, а <code>target.Health</code> — через <code>target.</code>?</p>
-    <p class="commit">Коммит: <code>Day 4: Attack target</code></p>
+    <p>Вопрос: когда <code>for</code> удобнее, чем <code>foreach</code>?</p>
+    <p class="commit">Коммит: <code>Day 5: foreach</code></p>
   </div>
 
   <div class="task">
-    <h3>2. <code>List&lt;T&gt;</code> и максимум</h3>
-    <ol>
-      <li>Создай <code>List&lt;int&gt;</code> с уроном: 25, 40, 15, 60, 30.</li>
-      <li>Добавь 50 (<code>Add</code>), удали 15 (<code>Remove</code>), выведи <code>Count</code>.</li>
-      <li>Напиши метод <code>GetMax(List&lt;int&gt; numbers)</code>, который <b>возвращает</b> наибольшее число. <code>.Max()</code> нельзя.</li>
-    </ol>
-    <div class="scroll"><table>
-      <tr><th>Список</th><th>Ожидаемо</th></tr>
-      <tr><td>25, 40, 60, 30, 50</td><td>60</td></tr>
-      <tr><td>7</td><td>7</td></tr>
-      <tr><td>-5, -2, -9</td><td>-2</td></tr>
-    </table></div>
-    <p>Третий список — ловушка, подумай почему. Вопрос: что делать методу, если список пустой?</p>
-    <p class="commit">Коммит: <code>Day 4: List and GetMax</code></p>
+    <h3>2. Строки через <code>$""</code></h3>
+    <p>Вместо склейки через <code>+</code> в C# пишут интерполяцию: <code>$"У {target.Name} осталось {target.Health} хп"</code>.</p>
+    <p>Перепиши так все сообщения в <code>Attack</code> и <code>MortalCombat</code>.</p>
+    <p class="commit">Коммит: <code>Day 5: string interpolation</code></p>
   </div>
 
   <div class="task">
-    <h3>3. Отладчик</h3>
-    <p>Отладчик останавливает программу на нужной строке и показывает значения всех переменных.</p>
-    <div class="scroll"><table>
-      <tr><th>Клавиша</th><th>Что делает</th></tr>
-      <tr><td><b>F9</b></td><td>поставить или снять точку останова</td></tr>
-      <tr><td><b>F5</b></td><td>запуск с отладкой (Ctrl+F5 точки останова игнорирует)</td></tr>
-      <tr><td><b>F10</b></td><td>выполнить одну строку</td></tr>
-      <tr><td><b>F11</b></td><td>зайти внутрь метода</td></tr>
-      <tr><td><b>Shift+F5</b></td><td>остановить отладку</td></tr>
-    </table></div>
-    <p>Значения переменных смотри в окне <b>«Локальные»</b> или наведи мышку на переменную.</p>
+    <h3>3. <code>Dictionary</code>: инвентарь</h3>
+    <p><code>Dictionary&lt;string, int&gt;</code> хранит пары «ключ → значение», например «название предмета → цена».</p>
     <ol>
-      <li>Возьми код поиска максимума из диагностики, с лишним <code>i++</code> внутри <code>if</code>.</li>
-      <li>Подставь массив <code>{ 100, 200, 300, 150, 50 }</code>.</li>
-      <li>Поставь точку останова на <code>if</code> и запусти по <b>F5</b>.</li>
-      <li>Жми <b>F10</b> и следи за <code>i</code> и <code>biggestPrice</code>.</li>
+      <li>Создай инвентарь: <code>"Меч" → 250</code>, <code>"Щит" → 150</code>, <code>"Зелье" → 50</code>.</li>
+      <li>Добавь <code>"Лук" → 300</code>.</li>
+      <li>Выведи цену щита, обратившись по ключу.</li>
+      <li>Проверь, есть ли в инвентаре <code>"Топор"</code>, и выведи «есть» или «нет».</li>
+      <li>Выведи все предметы с ценами через <code>foreach</code>.</li>
     </ol>
-    <p>Ответь: какой результат вышел и почему? На каком <code>i</code> программа перепрыгнула нужный элемент?</p>
+    <p>Вопрос: что будет, если обратиться по ключу, которого нет?</p>
+    <p class="commit">Коммит: <code>Day 5: Dictionary inventory</code></p>
   </div>
 
-  <p class="small muted" style="margin-top:24px">Что прислать в чат: код каждого задания текстом, ответы на вопросы и ссылку на репозиторий.</p>
+  <div class="task">
+    <h3>4. Ввод без падений: <code>TryParse</code></h3>
+    <p><code>int.Parse("abc")</code> роняет программу. <code>int.TryParse</code> не роняет: он возвращает <code>true</code> или <code>false</code>.</p>
+    <ol>
+      <li>Попроси пользователя ввести урон.</li>
+      <li>Если введено не число, выведи «Это не число, попробуй ещё раз» и спроси снова. Повторяй, пока не введёт число (<code>while</code>).</li>
+      <li>Используй введённый урон в <code>CalculateDamage</code> с бронёй 10.</li>
+    </ol>
+    <p class="commit">Коммит: <code>Day 5: TryParse input</code></p>
+  </div>
+
+  <p class="small muted" style="margin-top:24px">После заданий 1–3: вопросы с собеседований по теме «Коллекции: массив, List, Dictionary».</p>
 </section>
 
 <section id="debts">
   <h2>Долги «по памяти»</h2>
   <p class="muted">Решения, которые я показал готовыми. Каждое нужно написать самостоятельно, только тогда тема засчитана.</p>
   <ul class="check">
+    <li>Метод <code>GetMax(List&lt;int&gt;)</code> (показан на день 4) → начало дня 5</li>
     <li class="ok">Класс <code>Player</code>: конструктор, свойства, методы — написан по памяти на день 3</li>
   </ul>
 </section>
@@ -230,18 +230,18 @@
     <li class="ok">C# и .NET: компилятор → IL → runtime</li>
     <li>Переменные и условия <span class="tag">вопросы не пройдены</span></li>
     <li>Циклы <code>while</code> / <code>for</code>, область видимости <span class="tag">вопросы не пройдены</span></li>
-    <li>Методы, параметры и <code>return</code> <span class="tag">вопросы — день 4</span></li>
-    <li>Массивы <span class="tag">вопросы не пройдены</span></li>
+    <li class="ok">Методы, параметры, <code>return</code>, перегрузка, передача по значению</li>
+    <li>Коллекции: массив, <code>List</code>, <code>Dictionary</code> <span class="tag">вопросы — день 5</span></li>
     <li>Классы, объекты, свойства, конструктор, <code>this</code> <span class="tag">продолжаем на неделе 2</span></li>
     <li class="ok">Git: коммит, отправка, конфликт слияния</li>
+    <li class="ok">Отладчик: F9, F5, F10, «Локальные»</li>
   </ul>
 </section>
 
 <section id="english">
   <h2>Английский</h2>
   <p class="muted">10 минут в начале каждого дня: 5 слов из кода и мини-проверка.</p>
-  <p><b>Повторить:</b> <code>remaining</code> (не left), <code>count</code> (не quantity).</p>
-  <p><b>Новые слова дня 3:</b> <code>received</code> (полученный), <code>parameter</code>, <code>argument</code>.</p>
+  <p><b>Повторить:</b> <code>received</code> (не incoming), <code>parameter</code> (через e).</p>
   <div class="scroll"><table>
     <tr><th>Слово</th><th>Перевод</th><th>Пример</th></tr>
     <tr><td>incoming</td><td>входящий</td><td><code>incomingDamage</code></td></tr>
@@ -249,6 +249,11 @@
     <tr><td>count</td><td>количество</td><td><code>hitCount</code></td></tr>
     <tr><td>attack</td><td>атаковать</td><td><code>Attack()</code></td></tr>
     <tr><td>target</td><td>цель</td><td><code>Attack(Player target)</code></td></tr>
+    <tr><td>received</td><td>полученный</td><td><code>receivedDamage</code></td></tr>
+    <tr><td>parameter</td><td>параметр</td><td><code>int damage</code> в объявлении метода</td></tr>
+    <tr><td>argument</td><td>аргумент</td><td><code>35</code> в вызове <code>CalculateDamage(35, 10)</code></td></tr>
+    <tr><td>overload</td><td>перегрузка</td><td>два метода <code>Heal</code> с разными параметрами</td></tr>
+    <tr><td>scope</td><td>область видимости</td><td>переменная живёт до своей <code>}</code></td></tr>
   </table></div>
 </section>
 
@@ -265,7 +270,7 @@
   </ul>
 </section>
 
-<footer>Последнее обновление: 1 декабря 2026, после дня 3</footer>
+<footer>Последнее обновление: 2 декабря 2026, после дня 4</footer>
 </main>
 </body>
 </html>
